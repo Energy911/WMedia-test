@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoonFlow — Панель обучения</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="neon-bg" aria-hidden="true">
+    <div class="neon-bg__orb neon-bg__orb--cyan"></div>
+    <div class="neon-bg__orb neon-bg__orb--magenta"></div>
+    <div class="neon-bg__orb neon-bg__orb--blue"></div>
+    <div class="neon-bg__grid"></div>
+  </div>
+
+  <!-- Header / Hero -->
+  <header class="hero">
+    <nav class="nav">
+      <div class="nav__brand">
+        <span class="nav__logo">◆</span>
+        <span class="nav__name">MoonFlow</span>
+      </div>
+      <div class="nav__actions">
+        <button class="btn btn--ghost" data-action="grades">Оценки</button>
+        <button class="btn btn--primary" data-action="lessons">Продолжить обучение</button>
+      </div>
+    </nav>
+
+    <div class="container hero__content">
+      <span class="tag">Proof Points: Прогресс обучения</span>
+      <h1 class="hero__title">Добро пожаловать, <span class="accent">Ольга</span></h1>
+      <p class="hero__subtitle">Отслеживайте прогресс, выполняйте задания и повышайте эффективность обучения — всё в одном месте.</p>
+      <div class="hero__cta">
+        <button class="btn btn--primary btn--lg" data-action="lessons">Перейти к урокам</button>
+        <button class="btn btn--outline btn--lg" data-action="submit">Отправить задание</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Features / Value Grid -->
+  <section class="section features">
+    <div class="container">
+      <div class="section__header">
+        <span class="tag">Ключевые метрики</span>
+        <h2 class="section__title">Ваш прогресс в цифрах</h2>
+      </div>
+      <div class="grid grid--3">
+        <article class="card card--feature">
+          <div class="card__icon card__icon--blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3 class="card__title">Общий прогресс</h3>
+          <p class="card__stat" id="metric-progress">72%</p>
+          <p class="card__desc">Завершено 18 из 25 модулей текущего семестра</p>
+        </article>
+        <article class="card card--feature">
+          <div class="card__icon card__icon--teal">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <h3 class="card__title">Активные курсы</h3>
+          <p class="card__stat" id="metric-courses">5</p>
+          <p class="card__desc">3 курса близки к завершению — продолжайте в том же темпе</p>
+        </article>
+        <article class="card card--feature">
+          <div class="card__icon card__icon--purple">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="card__title">Время обучения</h3>
+          <p class="card__stat" id="metric-hours">24.5ч</p>
+          <p class="card__desc">За текущую неделю — на 18% больше прошлой</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics Banner -->
+  <section class="stats-banner">
+    <div class="container stats-banner__inner">
+      <div class="stats-banner__item">
+        <span class="stats-banner__value stats-banner__value--up">+25%</span>
+        <span class="stats-banner__label">рост среднего балла за месяц</span>
+      </div>
+      <div class="stats-banner__divider"></div>
+      <div class="stats-banner__item">
+        <span class="stats-banner__value stats-banner__value--down">−40%</span>
+        <span class="stats-banner__label">снижение просроченных заданий</span>
+      </div>
+      <div class="stats-banner__divider"></div>
+      <div class="stats-banner__item">
+        <span class="stats-banner__value">94%</span>
+        <span class="stats-banner__label">посещаемость онлайн-лекций</span>
+      </div>
+      <div class="stats-banner__divider"></div>
+      <div class="stats-banner__item">
+        <span class="stats-banner__value stats-banner__value--up">+12</span>
+        <span class="stats-banner__label">достижений за семестр</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Dashboard -->
+  <section class="section dashboard">
+    <div class="container">
+      <div class="section__header">
+        <span class="tag">Аналитика</span>
+        <h2 class="section__title">Панель студента</h2>
+      </div>
+
+      <div class="grid grid--2">
+        <!-- Active Courses -->
+        <article class="card card--dashboard">
+          <div class="card__header">
+            <h3 class="card__title">Активные курсы</h3>
+            <span class="badge badge--accent">5 курсов</span>
+          </div>
+          <ul class="course-list" id="course-list"></ul>
+        </article>
+
+        <!-- Performance Chart -->
+        <article class="card card--dashboard">
+          <div class="card__header">
+            <h3 class="card__title">Производительность</h3>
+            <div class="toggle-group" id="chart-toggle">
+              <button class="toggle-btn toggle-btn--active" data-period="week">Неделя</button>
+              <button class="toggle-btn" data-period="month">Месяц</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="performance-chart" width="520" height="240"></canvas>
+          </div>
+          <div class="chart-legend">
+            <span class="chart-legend__item"><span class="dot dot--blue"></span> Часы обучения</span>
+            <span class="chart-legend__item"><span class="dot dot--teal"></span> Выполненные задания</span>
+          </div>
+        </article>
+
+        <!-- Current Assignments -->
+        <article class="card card--dashboard">
+          <div class="card__header">
+            <h3 class="card__title">Текущие задания</h3>
+            <button class="btn btn--sm btn--primary" data-action="submit">+ Отправить</button>
+          </div>
+          <ul class="assignment-list" id="assignment-list"></ul>
+        </article>
+
+        <!-- Upcoming Deadlines -->
+        <article class="card card--dashboard">
+          <div class="card__header">
+            <h3 class="card__title">Предстоящие дедлайны</h3>
+            <span class="badge badge--warning">3 срочных</span>
+          </div>
+          <ul class="deadline-list" id="deadline-list"></ul>
+        </article>
+
+        <!-- Recent Achievements -->
+        <article class="card card--dashboard">
+          <div class="card__header">
+            <h3 class="card__title">Недавние достижения</h3>
+          </div>
+          <ul class="achievement-list" id="achievement-list"></ul>
+        </article>
+
+        <!-- Learning Time Analytics -->
+        <article class="card card--dashboard">
+          <div class="card__header">
+            <h3 class="card__title">Аналитика времени обучения</h3>
+          </div>
+          <div class="time-analytics">
+            <div class="time-analytics__summary">
+              <div class="time-block">
+                <span class="time-block__value" id="time-today">2.4ч</span>
+                <span class="time-block__label">Сегодня</span>
+              </div>
+              <div class="time-block">
+                <span class="time-block__value" id="time-week">24.5ч</span>
+                <span class="time-block__label">За неделю</span>
+              </div>
+              <div class="time-block">
+                <span class="time-block__value" id="time-month">98.2ч</span>
+                <span class="time-block__label">За месяц</span>
+              </div>
+            </div>
+            <div class="time-breakdown" id="time-breakdown"></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Actions Bar -->
+  <section class="section quick-actions">
+    <div class="container">
+      <div class="quick-actions__bar">
+        <span class="quick-actions__label">Быстрые действия:</span>
+        <button class="btn btn--outline" data-action="lessons">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          К урокам
+        </button>
+        <button class="btn btn--outline" data-action="submit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Отправить задание
+        </button>
+        <button class="btn btn--outline" data-action="grades">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Просмотр оценок
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Assistant Widget -->
+  <div class="chat-widget" id="chat-widget">
+    <div class="chat-widget__panel" id="chat-panel" aria-hidden="true" role="dialog" aria-labelledby="chat-widget-title">
+      <div class="chat-widget__header">
+        <div class="chat-widget__header-info">
+          <span class="tag">AI-ассистент</span>
+          <h3 class="chat-widget__title" id="chat-widget-title">Умная поддержка обучения</h3>
+        </div>
+        <button class="chat-widget__close" id="chat-close" type="button" aria-label="Закрыть чат">&times;</button>
+      </div>
+      <div class="chat-simulation">
+        <div class="chat-simulation__messages" id="chat-messages">
+          <div class="chat-bubble chat-bubble--user">
+            <p>Когда сдаётся проект по веб-разработке?</p>
+            <span class="chat-bubble__time">10:24</span>
+          </div>
+          <div class="chat-bubble chat-bubble--bot">
+            <div class="chat-tags">
+              <span class="chat-tag">Дедлайн: 28 июня</span>
+              <span class="chat-tag">Курс: Веб-разработка</span>
+            </div>
+            <p>Проект нужно загрузить до <strong>28 июня, 23:59</strong>. Осталось 2 дня. Рекомендую завершить раздел «API-интеграция» сегодня.</p>
+            <span class="chat-bubble__time">10:24</span>
+          </div>
+          <div class="chat-bubble chat-bubble--user">
+            <p>Какой мой текущий балл по Python?</p>
+            <span class="chat-bubble__time">10:26</span>
+          </div>
+          <div class="chat-bubble chat-bubble--bot">
+            <div class="chat-tags">
+              <span class="chat-tag">Оценка: 87/100</span>
+              <span class="chat-tag">Wrapping: management</span>
+            </div>
+            <p>Ваш текущий балл по курсу «Python для анализа данных» — <strong>87 из 100</strong>. Вы на 3-м месте в группе. Отличная работа!</p>
+            <span class="chat-bubble__time">10:26</span>
+          </div>
+        </div>
+        <div class="chat-simulation__input">
+          <input type="text" id="chat-input" placeholder="Спросите об обучении..." aria-label="Сообщение ассистенту">
+          <button class="btn btn--primary btn--sm" id="chat-send" type="button">Отправить</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="chat-widget__toggle" id="chat-toggle" type="button" aria-label="Открыть AI-ассистента" aria-expanded="false" aria-controls="chat-panel">
+      <svg class="chat-widget__icon chat-widget__icon--open" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        <circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/>
+        <circle cx="12" cy="10" r="1" fill="currentColor" stroke="none"/>
+        <circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/>
+      </svg>
+      <svg class="chat-widget__icon chat-widget__icon--close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Secondary CTA -->
+  <section class="section cta-section">
+    <div class="container cta-section__inner">
+      <h2 class="cta-section__title">Оптимизируйте своё обучение</h2>
+      <p class="cta-section__desc">Автоматизируйте рутину, повышайте результаты и достигайте целей быстрее с MoonFlow.</p>
+      <button class="btn btn--primary btn--lg" data-action="lessons">Начать обучение</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>MoonFlow Learning Platform</span>
+      <span class="footer__sep">·</span>
+      <span>Function: Dashboard · Courses · Analytics · AI Support</span>
+      <span class="footer__sep">·</span>
+      <span>© 2026 MoonFlow</span>
+    </div>
+  </footer>
+
+  <!-- Modal: Lessons -->
+  <div class="modal" id="modal-lessons" aria-hidden="true">
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__dialog" role="dialog" aria-labelledby="modal-lessons-title">
+      <div class="modal__header">
+        <h2 id="modal-lessons-title">Мои уроки</h2>
+        <button class="modal__close" data-close aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="modal__body">
+        <ul class="modal-list" id="lessons-modal-list"></ul>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--primary" data-close>Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Submit Assignment -->
+  <div class="modal" id="modal-submit" aria-hidden="true">
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__dialog" role="dialog" aria-labelledby="modal-submit-title">
+      <div class="modal__header">
+        <h2 id="modal-submit-title">Отправить задание</h2>
+        <button class="modal__close" data-close aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="modal__body">
+        <form id="submit-form" class="form">
+          <div class="form__group">
+            <label for="submit-course">Курс</label>
+            <select id="submit-course" required></select>
+          </div>
+          <div class="form__group">
+            <label for="submit-assignment">Задание</label>
+            <select id="submit-assignment" required></select>
+          </div>
+          <div class="form__group">
+            <label for="submit-file">Файл</label>
+            <input type="file" id="submit-file" accept=".pdf,.doc,.docx,.zip,.py,.js,.html">
+          </div>
+          <div class="form__group">
+            <label for="submit-comment">Комментарий</label>
+            <textarea id="submit-comment" rows="3" placeholder="Необязательный комментарий..."></textarea>
+          </div>
+        </form>
+        <div class="toast toast--success" id="submit-toast" hidden>
+          ✓ Задание успешно отправлено на проверку
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--ghost" data-close>Отмена</button>
+        <button class="btn btn--primary" id="submit-btn">Отправить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Grades -->
+  <div class="modal" id="modal-grades" aria-hidden="true">
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__dialog modal__dialog--wide" role="dialog" aria-labelledby="modal-grades-title">
+      <div class="modal__header">
+        <h2 id="modal-grades-title">Мои оценки</h2>
+        <button class="modal__close" data-close aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="modal__body">
+        <div class="grades-summary" id="grades-summary"></div>
+        <table class="grades-table">
+          <thead>
+            <tr>
+              <th>Курс</th>
+              <th>Задание</th>
+              <th>Оценка</th>
+              <th>Дата</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody id="grades-table-body"></tbody>
+        </table>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--primary" data-close>Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
